@@ -1,0 +1,241 @@
+@font-face{font-family:"Cormorant Garamond";src:url(../fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(../fonts/montserrat-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(../fonts/montserrat-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  --negro:#101010; --marfil:#faf8f4; --dorado:#c9aa78; --arena:#e9ddc9;
+  --gris:#8a8378; --gris-texto:#6b665e;
+  --titulo:"Cormorant Garamond",Georgia,serif;
+  --texto:"Montserrat",Arial,sans-serif;
+  --menu:80px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--menu) - 1px)}
+body{margin:0;background:var(--marfil);color:var(--negro);font-family:var(--texto);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0;font-weight:400}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--titulo)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--dorado);outline-offset:4px}
+
+/* Botones */
+.boton{display:inline-block;background:var(--dorado);color:var(--negro);font-weight:500;font-size:12px;padding:12px 20px;text-align:center;transition:background .25s ease-out,color .25s ease-out}
+.boton:hover{background:var(--negro);color:var(--marfil)}
+.boton--grande{width:230px;font-size:13px;padding:20px 0}
+
+/* Marco doble dorado */
+.marco{position:absolute;border:1px solid var(--dorado);pointer-events:none}
+.marco::after{content:"";position:absolute;inset:9px;border:1px solid var(--dorado)}
+
+/* Menú */
+.menu{position:fixed;z-index:10;inset:0 0 auto;height:var(--menu);background:#101010eb;color:var(--arena)}
+.menu__contenido{max-width:1440px;height:100%;margin:auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
+.menu__marca{font-family:var(--titulo);font-size:28px;color:var(--marfil)}
+.menu__enlaces{display:grid;grid-template-columns:repeat(4,140px) 112px;font-size:13px;font-weight:500}
+.menu__enlaces a{justify-self:start;transition:color .25s}
+.menu__enlaces a:hover{color:var(--dorado)}
+.menu__boton{display:none}
+
+/* Portada */
+.portada{position:relative;height:900px;overflow:hidden;background:var(--negro);text-align:center}
+.portada__foto{position:absolute;inset:0;animation:foto 1.6s .2s ease-out both}
+.portada__velo{position:absolute;inset:0;background:#1010108c;animation:velo 1.6s .2s ease-out both}
+.portada .marco{inset:110px 48px 50px}
+.portada__texto{position:relative;padding:220px 24px 0;animation:texto 1.6s .2s ease-out both}
+.portada__firma{color:var(--dorado);font-weight:500;font-size:16px}
+.portada h1{color:var(--marfil);font-size:96px;margin-top:40px}
+.portada__bajada{color:var(--arena);font-size:17px;margin:33px 0 64px}
+@keyframes foto{from{inset:-80px -120px}to{inset:0}}
+@keyframes velo{from{background:#101010eb}to{background:#1010108c}}
+@keyframes texto{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+
+/* Celebraciones */
+.celebraciones{background:var(--negro);color:var(--marfil)}
+.celebraciones__contenido{max-width:1440px;height:860px;margin:auto;padding:80px 96px;display:grid;grid-template-columns:1fr minmax(0,624px);gap:48px}
+.celebraciones h2{font-size:52px;height:120px;white-space:nowrap}
+.opciones li{height:92px}
+.opciones button{font-family:var(--titulo);font-size:44px;line-height:normal;color:var(--gris);text-align:left;transition:font-size .45s ease-out,color .45s ease-out}
+.opciones button[aria-selected=true]{font-size:64px;color:var(--dorado)}
+.escena{position:relative;height:700px}
+.escena .marco{inset:-24px}
+.escena__foto{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .45s ease-out,visibility .45s}
+.escena__foto.activa{opacity:1;visibility:visible}
+.escena__foto figcaption{position:absolute;inset:auto 0 0;height:100px;padding:30px 32px 0;background:#101010a6;font-family:var(--titulo);font-size:30px}
+
+/* Galería */
+.galeria{max-width:1440px;height:1100px;margin:auto;padding:100px 96px 0;text-align:center}
+.galeria h2,.proceso h2{font-size:64px}
+.galeria__fotos{display:grid;grid-template-columns:520fr 340fr 340fr;gap:24px;height:720px;margin-top:52px}
+.galeria__fotos img:nth-child(2){height:480px;margin-top:80px}
+.galeria p{font-size:12px;margin-top:60px}
+
+/* Proceso */
+.proceso{background:var(--arena);height:720px;padding-top:100px;text-align:center}
+.pasos{position:relative;max-width:1280px;margin:157px auto 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.pasos::before{content:"";position:absolute;top:25px;left:5.7%;right:6.8%;height:1px;background:var(--negro)}
+.pasos li{position:relative;padding:0 16px}
+.pasos__numero{display:grid;place-items:center;width:50px;height:50px;margin:0 auto 45px;border-radius:50%;background:var(--negro);color:var(--dorado);font-family:var(--titulo);font-size:26px}
+.pasos h3{font-size:36px}
+.pasos p{font-size:14px;margin-top:16px}
+
+/* Contacto */
+.contacto{position:relative;height:1120px;color:var(--marfil);text-align:center}
+.contacto>img{position:absolute;inset:0}
+.contacto::before{content:"";position:absolute;z-index:1;inset:0;background:#101010b8}
+.contacto__caja{position:absolute;z-index:2;top:200px;left:50%;transform:translateX(-50%);width:min(800px,calc(100% - 40px));height:560px;padding-top:120px}
+.contacto__caja .marco{inset:0}
+.contacto h2{font-size:56px;margin-bottom:104px}
+.contacto .boton{position:relative}
+.contacto footer{position:absolute;z-index:2;top:1040px;width:100%;padding:0 20px;color:var(--arena);font-size:13px}
+
+/* Formulario */
+.cotizacion{display:grid;grid-template-columns:minmax(0,560fr) minmax(0,880fr);min-height:max(100vh,960px)}
+.cotizacion__foto{position:relative}
+.cotizacion__foto img{position:absolute;inset:0}
+.cotizacion__panel{padding:40px 60px}
+.cotizacion h1{font-size:56px;margin-bottom:14px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;max-width:760px}
+.campo{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:500}
+.campo input,.campo select{width:100%;height:42px;padding:0 12px;border:1px solid var(--arena);border-radius:0;background:#fff;color:var(--negro);font:400 14px var(--texto)}
+.campo :focus-visible{outline:1px solid var(--dorado);outline-offset:0;border-color:var(--dorado)}
+.nota{color:var(--gris-texto);font-size:13px;margin:14px 0}
+.error{color:#9b2c1f;font-size:13px;margin-bottom:14px}
+
+/* Solicitud enviada */
+.enviada{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center;color:var(--marfil)}
+.enviada>img{position:absolute;inset:0;z-index:-2}
+.enviada::before{content:"";position:absolute;inset:0;z-index:-1;background:#1010109e}
+.enviada h1{font-size:56px}
+.enviada p{color:var(--arena);font-size:14px}
+.enviada .monograma{border:1px solid var(--dorado);padding:4px;font-family:var(--titulo);font-size:20px;color:var(--dorado)}
+.monograma span{display:block;border:1px solid var(--dorado);padding:4px 8px}
+
+/* Acceso para graduados (inicio) */
+.graduados{max-width:1440px;margin:auto;padding:124px 120px;display:grid;grid-template-columns:minmax(0,560fr) minmax(0,544fr);gap:96px;align-items:center}
+.graduados__foto{position:relative;height:480px}
+.graduados__foto .marco{inset:-24px}
+.graduados h2{font-size:64px;line-height:1.1}
+.graduados p{font-size:17px;line-height:1.6;max-width:440px;margin:24px 0 40px}
+
+/* Página de álbumes */
+.albumes{max-width:1440px;min-height:100vh;margin:auto;padding:160px 96px 120px}
+.albumes h1{font-size:64px;line-height:1.1}
+.albumes h1:focus{outline:none}
+.albumes__intro{font-size:17px;line-height:1.6;max-width:620px;margin-top:20px}
+.albumes__barra{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin:40px 0}
+.albumes__buscar{display:block;width:min(420px,100%);font-size:13px;font-weight:500}
+.albumes__buscar input{display:block;width:100%;height:46px;margin-top:8px;padding:0 14px;border:1px solid var(--gris);border-radius:0;background:#fff;font:400 16px var(--texto)}
+.albumes__lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:48px 24px}
+.album__foto{display:block;aspect-ratio:4/5;overflow:hidden}
+.album__foto img{transition:transform .6s ease-out}
+.album:hover img{transform:scale(1.04)}
+.album h2{font-size:32px;margin-top:18px}
+.album p,.albumes__aviso{font-size:14px;color:var(--gris-texto);margin-top:6px;line-height:1.5}
+.volver{display:inline-block;padding:10px 0;margin-bottom:12px;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.filtros{display:flex;gap:28px}
+.filtros button{padding:12px 0;font-size:14px;font-weight:500;color:var(--gris-texto);border-bottom:2px solid transparent}
+.filtros [aria-pressed=true]{color:var(--negro);border-color:var(--dorado)}
+.recuerdos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,45%),1fr));gap:12px}
+.recuerdos button{position:relative;aspect-ratio:1;overflow:hidden;background:var(--negro)}
+.recuerdos .es-video::after{content:"Ver video";position:absolute;left:12px;bottom:12px;padding:8px 12px;background:var(--dorado);color:var(--negro);font-size:13px;font-weight:500}
+
+/* Visor */
+.visor{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#101010f5;color:var(--marfil)}
+.visor[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.visor__barra{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 24px;font-size:14px}
+.visor__barra button,.visor__barra a{padding:12px 8px;font-size:14px;font-weight:500}
+.visor__barra button:hover,.visor__barra a:hover{color:var(--dorado)}
+.visor__medio{display:grid;place-items:center;min-height:0;padding:0 24px}
+.visor__medio>*{width:100%;height:100%;object-fit:contain;border:0;min-height:0}
+
+/* Tableta */
+@media(max-width:1200px){
+  .portada h1{font-size:8vw}
+  .celebraciones__contenido{padding-inline:48px;gap:56px}
+  .celebraciones h2{font-size:4vw}
+  .opciones button{font-size:36px}
+  .opciones button[aria-selected=true]{font-size:50px}
+  .galeria{padding-inline:48px}
+  .pasos p{line-height:1.5}
+  .graduados{padding:104px 72px;gap:64px}
+  .graduados h2{font-size:5vw}
+  .albumes{padding-inline:48px}
+}
+@media(max-width:1000px){.menu__enlaces{display:flex;gap:26px}}
+
+/* Celular */
+@media(max-width:800px){
+  :root{--menu:64px}
+  .menu__contenido{padding:0 20px}
+  .menu__marca{font-size:24px}
+  .menu__boton{display:block;padding:14px 0 14px 14px;font-size:13px;font-weight:500}
+  .menu__enlaces{display:none;position:absolute;top:100%;left:0;right:0;background:var(--negro);padding:8px 20px 20px}
+  .menu__enlaces.abierto{display:block}
+  .menu__enlaces a{display:block;padding:14px 0;font-size:15px}
+
+  .portada{height:auto;min-height:max(620px,100svh);display:grid;place-items:center;padding:96px 0 48px}
+  .portada .marco{inset:84px 16px 24px}
+  .portada__texto{padding:0 40px}
+  .portada__firma{font-size:14px}
+  .portada h1{font-size:clamp(40px,12.5vw,72px);line-height:1.08;margin-top:28px}
+  .portada__bajada{font-size:15px;line-height:1.5;margin:24px 0 36px}
+
+  .celebraciones__contenido{height:auto;grid-template-columns:1fr;padding:64px 20px;gap:48px}
+  .celebraciones h2{font-size:clamp(32px,9.5vw,52px);height:auto;margin-bottom:28px}
+  .opciones li{height:52px}
+  .opciones button{font-size:30px}
+  .opciones button[aria-selected=true]{font-size:40px}
+  .escena{height:auto;aspect-ratio:624/700;margin:0 14px}
+  .escena .marco{inset:-14px}
+  .escena .marco::after{inset:5px}
+  .escena__foto figcaption{height:auto;padding:18px 20px;font-size:22px}
+
+  .galeria{height:auto;padding:72px 20px}
+  .galeria h2,.proceso h2,.contacto h2,.cotizacion h1,.enviada h1{font-size:clamp(36px,10.5vw,56px);line-height:1.1}
+  .galeria__fotos{height:auto;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
+  .galeria__fotos img{aspect-ratio:340/480}
+  .galeria__fotos img:first-child{grid-column:1/-1;aspect-ratio:520/600}
+  .galeria__fotos img:nth-child(2){height:100%;margin:0}
+  .galeria p{margin-top:28px}
+
+  .proceso{height:auto;padding:72px 20px}
+  .pasos{grid-template-columns:1fr;gap:36px;margin-top:44px;text-align:left}
+  .pasos::before{top:0;bottom:60px;left:25px;right:auto;width:1px;height:auto}
+  .pasos li{padding:0 0 0 74px;min-height:50px}
+  .pasos__numero{position:absolute;left:0;top:0;margin:0}
+  .pasos h3{font-size:30px}
+  .pasos p{margin-top:6px}
+
+  .graduados{grid-template-columns:1fr;padding:86px 34px 72px;gap:52px}
+  .graduados__foto{height:auto;aspect-ratio:1}
+  .graduados__foto .marco{inset:-14px}
+  .graduados__foto .marco::after{inset:5px}
+  .graduados h2,.albumes h1{font-size:clamp(36px,10.5vw,56px)}
+  .graduados p{font-size:16px}
+  .albumes{padding:104px 20px 72px}
+  .albumes__intro{font-size:16px}
+  .visor__barra{padding:8px 12px}
+  .visor__medio{padding:0}
+
+  .contacto{height:auto;padding:80px 20px 32px}
+  .contacto__caja{position:relative;top:0;width:100%;height:auto;padding:80px 28px}
+  .contacto h2{margin-bottom:44px}
+  .contacto h2 br{display:none}
+  .contacto footer{position:relative;top:0;margin-top:72px;line-height:1.6}
+
+  .cotizacion{grid-template-columns:1fr;min-height:0}
+  .cotizacion__foto{height:220px}
+  .cotizacion__panel{padding:36px 20px 56px}
+  .nota{line-height:1.5}
+  .campo{font-size:13px}
+  .campo input,.campo select{height:46px;font-size:16px}
+}
+@media(max-width:520px){.campos{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

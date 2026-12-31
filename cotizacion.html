@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planea tu evento | Eventos y Estilos</title>
+  <meta name="description" content="Solicita una cotización para tu evento.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="cotizacion">
+    <div class="cotizacion__foto"><img src="img/contacto.jpg" alt=""></div>
+    <div class="cotizacion__panel">
+      <h1>Planea tu evento</h1>
+      <!-- Escribe en data-destino la dirección que recibirá las solicitudes (POST).
+           Mientras esté vacío, la solicitud solo se guarda en este navegador y aparece en admin.html. -->
+      <form id="formulario" data-destino="">
+        <div class="campos">
+          <label class="campo">Nombre<input name="nombre" type="text" autocomplete="name" required></label>
+          <label class="campo">Correo<input name="correo" type="email" autocomplete="email" required></label>
+          <label class="campo">Teléfono<input name="telefono" type="tel" autocomplete="tel" required></label>
+          <label class="campo">Tipo de evento<select name="tipo" required><option value=""></option><option>Bodas</option><option>XV años</option><option>Cumpleaños</option><option>Empresariales</option><option>Graduaciones</option><option>Sociales</option></select></label>
+          <label class="campo">Fecha tentativa<input name="fecha" type="date" required></label>
+          <label class="campo">Invitados aproximados<input name="invitados" type="number" min="1" inputmode="numeric" required></label>
+          <label class="campo">Ubicación<input name="ubicacion" type="text" required></label>
+          <label class="campo">Servicios de interés<input name="servicios" type="text" required></label>
+          <label class="campo">Presupuesto (opcional)<input name="presupuesto" type="text"></label>
+          <label class="campo">Comentarios (opcional)<input name="comentarios" type="text"></label>
+        </div>
+        <p class="nota">Enviar tu solicitud no reserva la fecha. Te contactaremos para confirmar.</p>
+        <p class="error" role="alert" hidden>No pudimos enviar tu solicitud. Inténtalo de nuevo.</p>
+        <button class="boton" type="submit">Enviar solicitud</button>
+      </form>
+    </div>
+  </main>
+  <script src="js/datos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

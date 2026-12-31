@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Álbumes de graduación | Eventos y Estilos</title>
+  <meta name="description" content="Fotos y videos de las graduaciones que hemos celebrado.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="menu">
+    <div class="menu__contenido">
+      <a class="menu__marca" href="index.html">Eventos y Estilos</a>
+      <button class="menu__boton" type="button" aria-expanded="false" aria-controls="enlaces">Menú</button>
+      <nav class="menu__enlaces" id="enlaces" aria-label="Principal">
+        <a href="index.html#celebraciones">Celebraciones</a>
+        <a href="index.html#galeria">Galería</a>
+        <a href="index.html#proceso">Proceso</a>
+        <a href="graduaciones.html" aria-current="page">Graduados</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="albumes">
+    <section id="vista-lista">
+      <h1 tabindex="-1">Revive tu graduación</h1>
+      <p class="albumes__intro">Busca tu escuela o generación y vuelve a ver las fotos y los videos de esa noche.</p>
+      <div class="albumes__barra">
+        <label class="albumes__buscar">Escuela o generación<input id="buscar" type="search" autocomplete="off"></label>
+      </div>
+      <div class="albumes__lista"></div>
+      <p class="albumes__aviso" id="sin-resultados" role="status"></p>
+    </section>
+
+    <section id="vista-album" hidden>
+      <a class="volver" href="#albumes">Todos los álbumes</a>
+      <h1 tabindex="-1"></h1>
+      <p class="albumes__intro"></p>
+      <div class="albumes__barra">
+        <div class="filtros" role="group" aria-label="Mostrar">
+          <button type="button" data-tipo="todo">Todo</button>
+          <button type="button" data-tipo="foto">Fotos</button>
+          <button type="button" data-tipo="video">Videos</button>
+        </div>
+      </div>
+      <div class="recuerdos"></div>
+    </section>
+  </main>
+
+  <dialog class="visor" aria-label="Visor de fotos y videos">
+    <div class="visor__barra"><span class="visor__cuenta" aria-live="polite"></span><button type="button" data-visor="cerrar">Cerrar</button></div>
+    <div class="visor__medio"></div>
+    <div class="visor__barra"><button type="button" data-visor="anterior">Anterior</button><a class="visor__descarga" download>Descargar</a><button type="button" data-visor="siguiente">Siguiente</button></div>
+  </dialog>
+
+  <script src="js/main.js"></script>
+  <script src="albumes/albumes.js"></script>
+  <script src="js/graduaciones.js"></script>
+</body>
+</html>

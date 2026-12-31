@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventos y Estilos by Carlos Estrada</title>
+  <meta name="description" content="Diseñamos, planeamos y coordinamos cada detalle de tu evento.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="menu">
+    <div class="menu__contenido">
+      <a class="menu__marca" href="#inicio">Eventos y Estilos</a>
+      <button class="menu__boton" type="button" aria-expanded="false" aria-controls="enlaces">Menú</button>
+      <nav class="menu__enlaces" id="enlaces" aria-label="Principal">
+        <a href="#celebraciones">Celebraciones</a>
+        <a href="#galeria">Galería</a>
+        <a href="#proceso">Proceso</a>
+        <a href="graduaciones.html">Graduados</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada" id="inicio">
+      <div class="portada__foto"><img src="img/portada.jpg" alt=""></div>
+      <div class="portada__velo"></div>
+      <div class="marco"></div>
+      <div class="portada__texto">
+        <p class="portada__firma">Eventos y Estilos by Carlos Estrada</p>
+        <h1>Tu historia merece<br>una noche inolvidable</h1>
+        <p class="portada__bajada">Diseñamos, planeamos y coordinamos cada detalle.</p>
+        <a class="boton boton--grande" href="cotizacion.html">Planea tu evento</a>
+      </div>
+    </section>
+
+    <section class="celebraciones" id="celebraciones">
+      <div class="celebraciones__contenido">
+        <div>
+          <h2 id="titulo-celebraciones">¿Qué vamos a celebrar?</h2>
+          <ul class="opciones" role="tablist" aria-orientation="vertical" aria-labelledby="titulo-celebraciones">
+          <li role="presentation"><button type="button" role="tab" id="op-bodas" aria-controls="foto-bodas" aria-selected="true">Bodas</button></li>
+          <li role="presentation"><button type="button" role="tab" id="op-xv" aria-controls="foto-xv" aria-selected="false" tabindex="-1">XV años</button></li>
+          <li role="presentation"><button type="button" role="tab" id="op-cumpleanos" aria-controls="foto-cumpleanos" aria-selected="false" tabindex="-1">Cumpleaños</button></li>
+          <li role="presentation"><button type="button" role="tab" id="op-empresariales" aria-controls="foto-empresariales" aria-selected="false" tabindex="-1">Empresariales</button></li>
+          <li role="presentation"><button type="button" role="tab" id="op-graduaciones" aria-controls="foto-graduaciones" aria-selected="false" tabindex="-1">Graduaciones</button></li>
+          <li role="presentation"><button type="button" role="tab" id="op-sociales" aria-controls="foto-sociales" aria-selected="false" tabindex="-1">Sociales</button></li>
+          </ul>
+        </div>
+        <div class="escena">
+        <figure class="escena__foto activa" role="tabpanel" id="foto-bodas" aria-labelledby="op-bodas"><img src="img/bodas.jpg" alt=""><figcaption>El día en que todo comienza.</figcaption></figure>
+        <figure class="escena__foto" role="tabpanel" id="foto-xv" aria-labelledby="op-xv"><img src="img/xv.jpg" alt=""><figcaption>Una noche para brillar.</figcaption></figure>
+        <figure class="escena__foto" role="tabpanel" id="foto-cumpleanos" aria-labelledby="op-cumpleanos"><img src="img/cumpleanos.jpg" alt=""><figcaption>Otro año que vale celebrar.</figcaption></figure>
+        <figure class="escena__foto" role="tabpanel" id="foto-empresariales" aria-labelledby="op-empresariales"><img src="img/empresariales.jpg" alt=""><figcaption>Reuniones que dejan huella.</figcaption></figure>
+        <figure class="escena__foto" role="tabpanel" id="foto-graduaciones" aria-labelledby="op-graduaciones"><img src="img/graduaciones.jpg" alt=""><figcaption>El logro merece escenario.</figcaption></figure>
+        <figure class="escena__foto" role="tabpanel" id="foto-sociales" aria-labelledby="op-sociales"><img src="img/sociales.jpg" alt=""><figcaption>Cualquier motivo, bien vivido.</figcaption></figure>
+          <div class="marco"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="galeria" id="galeria">
+      <h2>Instantes que inspiran</h2>
+      <div class="galeria__fotos">
+        <img src="img/galeria-1.jpg" alt="Mesa con flores y velas bajo arcos iluminados" loading="lazy">
+        <img src="img/galeria-2.jpg" alt="Servilleta de tela con anillo sobre un plato" loading="lazy">
+        <img src="img/galeria-3.jpg" alt="Candelabro sobre un arreglo floral" loading="lazy">
+      </div>
+      <p>Imágenes de referencia.</p>
+    </section>
+
+    <section class="proceso" id="proceso">
+      <h2>De la idea a la celebración</h2>
+      <ol class="pasos">
+        <li><span class="pasos__numero" aria-hidden="true">1</span><h3>Cuéntanos</h3><p>Tu idea, fecha e invitados.</p></li>
+        <li><span class="pasos__numero" aria-hidden="true">2</span><h3>Diseñamos</h3><p>Concepto y propuesta a tu medida.</p></li>
+        <li><span class="pasos__numero" aria-hidden="true">3</span><h3>Coordinamos</h3><p>Proveedores, tiempos y montaje.</p></li>
+        <li><span class="pasos__numero" aria-hidden="true">4</span><h3>Celebras</h3><p>Tú solo disfrutas la noche.</p></li>
+      </ol>
+    </section>
+
+    <section class="graduados" id="graduados">
+      <div class="graduados__foto"><img src="img/graduaciones.jpg" alt="Birrete y flores blancas sobre una mesa" loading="lazy"><div class="marco"></div></div>
+      <div>
+        <h2>Revive tu graduación</h2>
+        <p>¿Ya celebraste con nosotros? Busca tu generación y vuelve a ver las fotos y los videos de esa noche.</p>
+        <a class="boton boton--grande" href="graduaciones.html">Ver álbumes</a>
+      </div>
+    </section>
+
+    <section class="contacto" id="contacto">
+      <img src="img/contacto.jpg" alt="" loading="lazy">
+      <div class="contacto__caja">
+        <div class="marco"></div>
+        <h2>Cuéntanos tu idea,<br> nosotros cuidamos el resto</h2>
+        <a class="boton boton--grande" href="cotizacion.html">Solicitar cotización</a>
+      </div>
+      <footer>Eventos y Estilos by Carlos Estrada &nbsp;|&nbsp; Contacto y redes por definir &nbsp;|&nbsp; <a href="admin.html">Acceso administrativo</a></footer>
+    </section>
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html>
